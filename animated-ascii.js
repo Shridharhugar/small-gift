@@ -84,12 +84,19 @@
     const imgAspect = image.width / image.height;
     const art = settings.scene ? document.querySelector('.chapter.active .art') : null;
     const rect = art ? art.getBoundingClientRect() : null;
-    const portraitH = rect ? Math.min(rect.height, rect.width / imgAspect) : W >= H ? stage.h * (imgAspect > 1 ? 1.0 : 1.1) : Math.min(stage.h * 0.9, (stage.w * 0.96) / imgAspect);
+    const portraitH = rect
+    ? Math.min(rect.height, rect.width / imgAspect)
+    : Math.min(
+        stage.h * 0.90,
+        (stage.w * 0.94) / imgAspect
+    );
     rows = settings.scene ? clamp(Math.round(portraitH / 5.8), 57, 90) : clamp(Math.round(portraitH / CHAR_SIZE), W < H ? 76 : 60, 130);   // chunky but detailed characters
     cols = Math.round((rows * imgAspect) / CHAR_ASPECT);
     cellH = portraitH / rows; cellW = cellH * CHAR_ASPECT;
     offsetX = rect ? rect.left + (rect.width - cols * cellW) / 2 : stage.x + (stage.w - cols * cellW) / 2;
-    offsetY = rect ? rect.top + (rect.height - rows * cellH) / 2 : W >= H ? stage.y + stage.h * 0.04 : stage.y + (stage.h - rows * cellH) / 2;
+   offsetY = rect
+    ? rect.top + (rect.height - rows * cellH) / 2
+    : stage.y + (stage.h - rows * cellH) / 2;
     mouseRadius = Math.max(100, stage.h * 0.16);
 
     // Shrink the photo to one pixel per character and read the pixels.
@@ -475,10 +482,40 @@
         x += side * cellW * cols * .045 * (1 - closeness);
         glow = Math.max(0, 1 - Math.abs(t - (window.hugStartedAt == null ? -100 : (window.hugStartedAt - startTime) / 1000))) * .45;
       }
-      if (settings.scene === 'proposal') {
-        const sweep = (Math.sin(t * 1.6) + 1) / 2;
-        glow = Math.max(0, 1 - Math.abs(cell.c / cols - sweep) * 14) * cell.lum * .5 * motion;
-      }
+    
+if (settings.scene === 'proposal') {
+
+    // Gentle double heartbeat
+    const cycle = t % 1.8;
+
+    const beat1 = Math.exp(
+        -Math.pow((cycle - 0.20) / 0.09, 2)
+    );
+
+    const beat2 = 0.65 * Math.exp(
+        -Math.pow((cycle - 0.48) / 0.12, 2)
+    );
+
+    const heartbeat = reduceMotion
+        ? 0
+        : (beat1 + beat2) * motion;
+
+    const pulse = 1 + heartbeat * 0.035;
+
+    x = fx + (x - fx) * pulse;
+    y = fy + (y - fy) * pulse;
+
+    // Diamond sparkle
+    const sweep = (Math.sin(t * 1.6) + 1) / 2;
+
+    glow = Math.max(
+        0,
+        1 - Math.abs(cell.c / cols - sweep) * 14
+    ) * cell.lum * .5 * motion;
+
+    glow += heartbeat * cell.lum * 0.25;
+}
+
 
       // Shoulders rise and fall a little with each breath.
       // Breathing moves the whole lower body: the chest rises, widens slightly and settles,

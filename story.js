@@ -6,7 +6,13 @@
   let current = 0, ready = false, failed = false;
   window.portraitActive = true;
   window.hugStartedAt = null;
-  const sceneNames = ["letter", "sorry", "proposal", "hug"];
+  const sceneNames = [
+    "letter",
+    "sorry",
+    "proposal",
+    "hug",
+    "sorry"
+];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function burst() {
     if (reduced) return;
@@ -21,7 +27,10 @@
     current = Math.max(0, Math.min(chapters.length-1,n));
     chapters.forEach((ch,i)=>{ch.hidden=i!==current;ch.classList.toggle('active',i===current);});
     dots.forEach((d,i)=>{d.classList.toggle('done',i<current);d.classList.toggle('current',i===current);});
-    $('count').textContent=String(current+1).padStart(2,'0')+' — 04'; $('back').disabled=current===0;
+   $('count').textContent =
+    String(current + 1).padStart(2, '0') +
+    ' — ' +
+    String(chapters.length).padStart(2, '0'); $('back').disabled=current===0;
     window.currentASCIIScene = sceneNames[current];
     if(window.loadASCIIScene) window.loadASCIIScene(window.currentASCIIScene);
     if(focus) chapters[current].querySelector('h1').focus({preventScroll:true});
@@ -41,10 +50,18 @@
   document.querySelectorAll('[data-reply]').forEach(btn=>btn.addEventListener('click',()=>{const chapter=btn.closest('.chapter');chapter.querySelector('.response').textContent=btn.dataset.reply;const optional=chapter.querySelector('.optional');if(optional)optional.hidden=false;}));
   $('back').addEventListener('click',()=>show(current-1));
   $('hugBtn').addEventListener('click',()=>{const chapter=chapters[3];chapter.querySelector('.embrace').classList.add('hugged');window.hugStartedAt=performance.now();chapter.querySelector('.response').textContent='A warm hug, wrapped in a thousand little hearts. ♡';$('hugBtn').innerHTML='Hug sent! <span>♡</span>';burst();});
-  $('revealBtn').addEventListener('click',finale);
+  $('revealBtn').addEventListener('click', () => {
+    show(4);
+});
+$('finaleBtn').addEventListener('click', finale);
   $('replay').addEventListener('click',replay);
   $('cinema').addEventListener('click',()=>{finalUI.hidden=true;$('showWords').hidden=false;$('showWords').focus();});
   $('showWords').addEventListener('click',()=>{finalUI.hidden=false;$('showWords').hidden=true;$('cinema').focus();});
   $('restart').addEventListener('click',()=>{window.portraitActive=true;window.hugStartedAt=null;chapters[1].querySelector('.response').textContent='No pressure, just my heart speaking.';chapters[2].querySelector('.response').textContent='Your answer is yours, always.';chapters[2].querySelector('.optional').hidden=true;chapters[3].querySelector('.response').textContent='One last thing, just for you.';chapters[3].querySelector('.embrace').classList.remove('hugged');$('hugBtn').innerHTML='Sending you a hug <span>♡</span>';finalUI.hidden=true;$('showWords').hidden=true;story.hidden=false;show(0);});
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && story.hidden) {
+        $('restart').click();
+    }
+});
   show(0,false);
 })();

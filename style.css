@@ -18,3 +18,550 @@
 .story-footer{padding-top:9px;padding-bottom:max(15px,env(safe-area-inset-bottom))}
 @media(max-width:520px){.mast{padding-top:max(18px,env(safe-area-inset-top))}.chapter{gap:7px}.chapter h1{font-size:clamp(32px,8vw,46px)}.chapter .art{max-height:56vh}.chapter .actions{margin:2px 0 0}.chapter p{line-height:1.45}.primary,.secondary{padding:10px 13px}.chapter small{font-size:10px}}
 @media(max-height:500px){.mast,.story-footer{padding-top:6px;padding-bottom:6px}.chapter{gap:3px}.chapter h1{font-size:27px}.chapter p{font-size:12px;line-height:1.3}.chapter .art{min-height:55px}.chapter small{display:none}.primary,.secondary{min-height:32px;padding:6px 11px}}
+
+/* =========================================
+   FOREVER WITH YOU - CINEMATIC ENHANCEMENTS
+========================================= */
+
+/* Romantic music control */
+
+.music-toggle {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    right: 15px;
+    z-index: 8;
+    padding: 10px 15px;
+    border: 1px solid #e7bd9366;
+    border-radius: 50px;
+    background: rgba(10, 7, 12, 0.85);
+    color: #f8d5bc;
+    font-family: monospace;
+    font-size: 11px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+}
+
+.music-toggle:hover,
+.music-toggle.playing {
+    border-color: #f2a4b5;
+    color: #ffc2d5;
+    box-shadow: 0 0 20px #ff679a35;
+}
+
+.music-toggle.playing {
+    animation: musicGlow 3s infinite alternate;
+}
+
+@keyframes musicGlow {
+    from {
+        box-shadow: 0 0 5px #ff679a20;
+    }
+    to {
+        box-shadow: 0 0 22px #ff679a65;
+    }
+}
+
+.mast,
+.final-top {
+    padding-right: 135px;
+}
+
+#restart {
+    white-space: nowrap;
+}
+
+/* Floating ASCII hearts and stars */
+
+#stardust {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+#stardust span {
+    position: absolute;
+    bottom: -30px;
+    left: var(--x);
+    font-family: monospace;
+    font-size: var(--size);
+    color: #f4b5c9;
+    text-shadow: 0 0 12px #ff85ae;
+    opacity: 0;
+    animation: floatingDust var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+
+#stardust span:nth-child(3n) {
+    color: #f5d39e;
+    text-shadow: 0 0 12px #e6b76a;
+}
+
+@keyframes floatingDust {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.45;
+    }
+
+    75% {
+        opacity: 0.25;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* Cinematic chapter transitions */
+
+#sceneFade {
+    position: fixed;
+    inset: 0;
+    background: #050506;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9;
+}
+
+#sceneFade.run {
+    animation: cinematicFade 1.2s ease-out both;
+}
+
+@keyframes cinematicFade {
+    0% {
+        opacity: 0.95;
+    }
+
+    30% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Animated messages without layout jumping */
+
+.type-message {
+    display: grid;
+}
+
+.type-message > span {
+    grid-area: 1 / 1;
+}
+
+.type-measure {
+    opacity: 0;
+}
+
+/* Romantic golden and rose typography */
+
+.chapter h1,
+.final-caption h2 {
+    text-shadow:
+        0 0 25px rgba(255, 170, 190, 0.13),
+        0 0 55px rgba(255, 170, 190, 0.08);
+}
+
+.chapter h1 em,
+.final-caption h2 em {
+    color: #ffc0d0;
+    text-shadow: 0 0 22px #ff85ae40;
+}
+
+.chapter p,
+.final-caption p {
+    color: #f2dbe3;
+    letter-spacing: 0.3px;
+}
+
+.eyebrow {
+    text-shadow: 0 0 15px #e7bd9360;
+}
+
+/* Premium glowing buttons */
+
+.primary {
+    position: relative;
+    overflow: hidden;
+    border-color: #f2a4b599;
+    box-shadow:
+        0 0 20px #ff80aa18,
+        inset 0 0 12px #ff80aa08;
+    transition: all 0.35s ease;
+}
+
+.primary:hover {
+    transform: translateY(-3px);
+    border-color: #ffd1de;
+    box-shadow:
+        0 0 25px #ff80aa45,
+        0 0 50px #ff80aa15;
+}
+
+.primary:active {
+    transform: scale(0.96);
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 520px) {
+
+    .music-toggle {
+        right: 10px;
+        font-size: 10px;
+        padding: 8px 12px;
+    }
+
+    .mast,
+    .final-top {
+        padding-right: 115px;
+    }
+
+    #stardust span {
+        opacity: 0.3;
+    }
+
+    .chapter p {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #stardust,
+    #sceneFade {
+        display: none;
+    }
+
+    .music-toggle {
+        animation: none;
+    }
+}
+
+/* =========================================
+   FOREVER WITH YOU - FINAL CINEMATIC TOUCHES
+========================================= */
+
+/* Restore spacing after removing music button */
+
+.mast,
+.final-top {
+    padding-right: clamp(18px, 5vw, 70px);
+}
+
+/* Romantic final signature */
+
+.forever-signature {
+    margin-top: 12px;
+    color: #ffc0d0;
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 2.5vw, 26px);
+    line-height: 1.5;
+    text-shadow: 0 0 20px #ff80aa65;
+    animation: signatureReveal 2s 1.5s both;
+}
+
+.forever-signature span {
+    display: block;
+    font-style: italic;
+    font-size: 14px;
+    color: #f6d9c6;
+}
+
+.forever-signature small {
+    display: block;
+    margin-top: 5px;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #d6b594;
+}
+
+@keyframes signatureReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Falling ASCII rose petals */
+
+#finalPetals {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 4;
+}
+
+#finalPetals span {
+    position: absolute;
+    top: -40px;
+    left: var(--left);
+    color: var(--color);
+    font-family: monospace;
+    font-size: var(--size);
+    text-shadow: 0 0 14px currentColor;
+    animation: roseFall var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes roseFall {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.65;
+    }
+
+    75% {
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translate(
+            var(--drift), 115vh
+        ) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Soft glowing proposal button */
+
+.chapter[data-chapter="2"] .primary {
+    animation: romanticPulse 1.8s infinite;
+}
+
+@keyframes romanticPulse {
+    0%, 100% {
+        box-shadow: 0 0 12px #ff8ba525;
+    }
+
+    15% {
+        box-shadow: 0 0 35px #ff8ba565;
+    }
+
+    30% {
+        box-shadow: 0 0 15px #ff8ba535;
+    }
+
+    45% {
+        box-shadow: 0 0 30px #ff8ba550;
+    }
+}
+
+/* Premium button appearance */
+
+.primary,
+.secondary,
+.glass {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.glass {
+    border-color: #e8b5c466;
+}
+
+/* Mobile optimization */
+
+@media (max-width: 600px) {
+
+    .mast,
+    .final-top {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .chapter h1 {
+        font-size: clamp(30px, 8vw, 46px);
+    }
+
+    .chapter p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .chapter .actions,
+    .final-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .primary,
+    .secondary,
+    .glass {
+        min-height: 44px;
+    }
+
+    .final-caption {
+        width: 100%;
+        padding: 12px 20px
+            max(22px, env(safe-area-inset-bottom));
+    }
+
+    .final-caption h2 {
+        font-size: 32px;
+    }
+
+    .final-caption p {
+        font-size: 12px;
+    }
+
+    .forever-signature {
+        font-size: 18px;
+        margin-top: 8px;
+    }
+
+    .forever-signature span {
+        font-size: 12px;
+    }
+
+    .forever-signature small {
+        font-size: 9px;
+    }
+}
+
+@media (max-height: 500px) {
+
+    #story {
+        overflow-y: auto;
+    }
+
+    .story-center {
+        min-height: 340px;
+    }
+
+    #final-ui {
+        overflow-y: auto;
+        pointer-events: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #finalPetals {
+        display: none;
+    }
+
+    .forever-signature,
+    .chapter[data-chapter="2"] .primary {
+        animation: none;
+    }
+}
+
+/* ======================================
+   SEPARATE CONFESSION AND CLEAN PORTRAIT
+====================================== */
+
+/* Love confession page */
+
+.chapter.confession {
+    justify-content: center;
+    gap: 18px;
+    padding: 20px 0;
+}
+
+.chapter.confession .art {
+    flex: 1;
+    min-height: 80px;
+    max-height: 28vh;
+}
+
+.confession h1 {
+    font-size: clamp(34px, 5vw, 62px);
+    line-height: 1.12;
+}
+
+.confession p {
+    max-width: 620px;
+    line-height: 1.75;
+    color: #f5dfe6;
+}
+
+.confession .forever-signature {
+    order: 4;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.confession .actions {
+    order: 5;
+    margin-top: 12px;
+}
+
+/* Final portrait - no text overlay */
+
+#final-ui {
+    background: transparent !important;
+    animation: none !important;
+}
+
+/* Remove all final portrait writing */
+
+#final-ui .final-caption,
+#final-ui .final-top,
+#showWords {
+    display: none !important;
+}
+
+/* Remove distracting particles on the finale */
+
+body:has(#story[hidden]) #stardust,
+body:has(#story[hidden]) #finalPetals {
+    display: none !important;
+}
+
+/* Allow the original portrait to fill the screen */
+
+#portrait {
+    position: fixed;
+    inset: 0;
+    display: block;
+}
+
+/* Mobile confession layout */
+
+@media (max-width: 600px) {
+
+    .chapter.confession {
+        gap: 12px;
+        padding: 12px 0;
+    }
+
+    .chapter.confession .art {
+        max-height: 22vh;
+        min-height: 50px;
+    }
+
+    .confession h1 {
+        font-size: clamp(30px, 8vw, 44px);
+    }
+
+    .confession p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .confession .forever-signature {
+        font-size: 19px;
+    }
+
+    #story:has(.confession.active) {
+        overflow-y: auto;
+    }
+}

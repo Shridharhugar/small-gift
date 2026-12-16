@@ -8,6 +8,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Romantic background music -->
+<audio id="bgMusic" src="./music.mp3" autoplay loop preload="auto"></audio>
+
+<!-- Cinematic visual effects -->
+<div id="stardust" aria-hidden="true"></div>
+<div id="finalPetals" aria-hidden="true" hidden></div>
+<div id="sceneFade" aria-hidden="true"></div>
 <canvas id="portrait" aria-label="Animated story scenes and portrait made of glowing ASCII characters"></canvas>
 <div id="welcome" hidden><h1>Choose a portrait</h1><label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden></label></div>
 <div id="toast" hidden></div>
@@ -44,16 +51,83 @@
       <div class="art embrace" aria-hidden="true"></div>
       <h1 id="title3" tabindex="-1">One big <em>virtual hug.</em></h1>
       <p>If I could be there right now, I'd give you the warmest hug. Until then, here's a little reminder of how special you are to me.</p>
-      <div class="actions"><button class="primary" id="hugBtn">Sending you a hug <span>♡</span></button><button class="secondary" id="revealBtn">Reveal your surprise <span>↗</span></button></div>
+      <div class="actions"><button class="primary" id="hugBtn">Sending you a hug <span>♡</span></button><button class="secondary" id="revealBtn">
+    One last thing... <span>♡</span>
+</button></div>
       <small class="response" aria-live="polite">One last thing, just for you.</small>
     </section>
   </div>
-  <footer class="story-footer"><button id="back" class="back" disabled>← Back</button><div class="progress" aria-label="Story progress"><i></i><i></i><i></i><i></i></div><span id="count">01 — 04</span></footer>
+
+<!-- CHAPTER 05 - LOVE CONFESSION -->
+
+<section class="chapter confession"
+         data-chapter="4"
+         aria-labelledby="title4"
+         hidden>
+
+    <div class="art confession-art"
+         aria-hidden="true"></div>
+
+    <div class="eyebrow">
+        05 / FROM MY HEART TO YOURS
+    </div>
+
+    <h1 id="title4" tabindex="-1">
+        In every lifetime,
+        <em>I'd choose you.</em>
+    </h1>
+
+    <p>
+        Geethu, a thousand characters and a million
+        words could never describe how much you mean
+        to me. In a world full of people,
+        my heart would still find you.
+    </p>
+
+    <div class="forever-signature">
+        ನನ್ನ ಪ್ರಪಂಚವೇ ನೀನು ♡
+
+        <span>
+            I love you, in every lifetime.
+        </span>
+
+        <small>
+            Forever yours, Shridhar.
+        </small>
+    </div>
+
+    <div class="actions">
+        <button class="primary" id="finaleBtn">
+            See what my heart sees ♡
+        </button>
+    </div>
+
+</section>
+
+  <footer class="story-footer"><button id="back" class="back" disabled>← Back</button><div class="progress" aria-label="Story progress"><i></i><i></i><i></i><i></i><i></i></div><span id="count">01 — 04</span></footer>
 </main>
 <section id="final-ui" hidden aria-label="Portrait finale">
   <div class="final-top"><span>✦ &nbsp; THE FINAL CHAPTER</span><button id="restart" class="glass">↶ Start over</button></div>
   <div class="final-loading" id="finalLoading" role="status">Unveiling your portrait…</div>
-  <div class="final-caption"><div class="eyebrow">05 / YOU, IN EVERY LITTLE DETAIL</div><h2>My favourite <em>work of art.</em></h2><p>Even a thousand characters could never capture everything I see in you.</p><div class="final-actions"><button id="replay" class="glass">↻ Replay reveal</button><button id="cinema" class="glass">Hide words</button></div></div>
+  <div class="final-caption"><div class="eyebrow">05 / YOU, IN EVERY LITTLE DETAIL</div>
+<h2>
+    In every lifetime,
+    <em>I'd choose you.</em>
+</h2>
+
+<p>
+    Geethu, a thousand characters and a million
+    words could never describe how much you mean
+    to me. In a world full of people, my heart
+    would still find you.
+</p>
+
+<div class="forever-signature">
+    ನನ್ನ ಪ್ರಪಂಚವೇ ನೀನು ♡
+    <span>I love you, in every lifetime.</span>
+    <small>Forever yours, Shridhar.</small>
+</div>
+
 </section>
 <button id="showWords" class="glass show-words" hidden>Show words</button>
 <script src="portrait.js"></script>
@@ -61,5 +135,6 @@
 <script src="scene-art.js"></script>
 <script src="story.js"></script>
 <script src="animated-ascii.js"></script>
+<script src="enhancements.js"></script>
 </body>
 </html>
