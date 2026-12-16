@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Forever, With You ♡</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="portrait" aria-label="Animated story scenes and portrait made of glowing ASCII characters"></canvas>
+<div id="welcome" hidden><h1>Choose a portrait</h1><label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden></label></div>
+<div id="toast" hidden></div>
+<main id="story">
+  
+  <header class="mast"><span>✦ &nbsp; FOREVER, WITH YOU</span><span>A LITTLE LOVE LETTER</span></header>
+  <div class="story-center">
+    <section class="chapter active" data-chapter="0" aria-labelledby="title0">
+      <div class="eyebrow">01 / A LITTLE SOMETHING</div>
+      <div class="art envelope" aria-hidden="true"></div>
+      <h1 id="title0" tabindex="-1">For you, <em>my love.</em></h1>
+      <p>I made a little corner of the universe just for you. There are a few things my heart wants to say.</p>
+      <button class="primary" data-next>Open my letter <span>↗</span></button>
+      <small>Made with love, just for you.</small>
+    </section>
+    <section class="chapter" data-chapter="1" aria-labelledby="title1" hidden>
+      <div class="eyebrow">02 / FROM MY HEART</div>
+      <div class="art apology" aria-hidden="true"></div>
+      <h1 id="title1" tabindex="-1">I'm truly <em>sorry.</em></h1>
+      <p>I'm sorry for the moments I hurt you. You deserve patience, kindness and love. I want to listen better and show you through my actions, not just my words.</p>
+      <div class="actions"><button class="primary" data-next>Let's keep going <span>♡</span></button><button class="secondary" data-reply="I understand. Take all the time you need. I'll respect how you feel.">I need some time</button></div>
+      <small class="response" aria-live="polite">No pressure, just my heart speaking.</small>
+    </section>
+    <section class="chapter" data-chapter="2" aria-labelledby="title2" hidden>
+      <div class="eyebrow">03 / A QUESTION FOR YOU</div>
+      <div class="art ring" aria-hidden="true"></div>
+      <h1 id="title2" tabindex="-1">Will you be <em>my forever?</em></h1>
+      <p>In every ordinary day, every silly laugh, and every little adventure, I would love to choose you. One day at a time, together.</p>
+      <div class="actions"><button class="primary" data-next data-celebrate>Yes, my love <span>♡</span></button><button class="secondary" data-reply="Whatever your answer, I'll respect it. You can still see the little surprise.">Let me think</button><button class="secondary optional" data-next hidden>Continue to the surprise ↗</button></div>
+      <small class="response" aria-live="polite">Your answer is yours, always.</small>
+    </section>
+    <section class="chapter" data-chapter="3" aria-labelledby="title3" hidden>
+      <div class="eyebrow">04 / COME A LITTLE CLOSER</div>
+      <div class="art embrace" aria-hidden="true"></div>
+      <h1 id="title3" tabindex="-1">One big <em>virtual hug.</em></h1>
+      <p>If I could be there right now, I'd give you the warmest hug. Until then, here's a little reminder of how special you are to me.</p>
+      <div class="actions"><button class="primary" id="hugBtn">Sending you a hug <span>♡</span></button><button class="secondary" id="revealBtn">Reveal your surprise <span>↗</span></button></div>
+      <small class="response" aria-live="polite">One last thing, just for you.</small>
+    </section>
+  </div>
+  <footer class="story-footer"><button id="back" class="back" disabled>← Back</button><div class="progress" aria-label="Story progress"><i></i><i></i><i></i><i></i></div><span id="count">01 — 04</span></footer>
+</main>
+<section id="final-ui" hidden aria-label="Portrait finale">
+  <div class="final-top"><span>✦ &nbsp; THE FINAL CHAPTER</span><button id="restart" class="glass">↶ Start over</button></div>
+  <div class="final-loading" id="finalLoading" role="status">Unveiling your portrait…</div>
+  <div class="final-caption"><div class="eyebrow">05 / YOU, IN EVERY LITTLE DETAIL</div><h2>My favourite <em>work of art.</em></h2><p>Even a thousand characters could never capture everything I see in you.</p><div class="final-actions"><button id="replay" class="glass">↻ Replay reveal</button><button id="cinema" class="glass">Hide words</button></div></div>
+</section>
+<button id="showWords" class="glass show-words" hidden>Show words</button>
+<script src="portrait.js"></script>
+<script src="my-portrait.js"></script>
+<script src="scene-art.js"></script>
+<script src="story.js"></script>
+<script src="animated-ascii.js"></script>
+</body>
+</html>
